@@ -2,7 +2,7 @@ import http from "node:http";
 import { getDataFromDB } from "./db.js";
 import { sendJsonResponse, filterData,getDataByQueryParams } from "./utils/setResponse.js";
 
-const PORT = 8000;
+const PORT =  process.env.PORT || 8000;;
 const server = http.createServer(async (req, res) => {
   const destinations = await getDataFromDB();
 
